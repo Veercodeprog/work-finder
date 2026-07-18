@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/github-core", "crates/cli", "crates/web"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# Used by cargo-leptos for optimized WASM (optional)
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

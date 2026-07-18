@@ -1,0 +1,8 @@
+/target
+.env
+*.pem
+!/.env.example
+/data/*.db
+/data/*.db-*
+crates/web/target/
+target/site/

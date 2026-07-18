@@ -1,0 +1,18 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI to run discovery scans and list ranked Rust hiring signals"
+
+[[bin]]
+name = "cli"
+path = "src/main.rs"
+
+[dependencies]
+github-core = { path = "../github-core" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"

@@ -1,0 +1,72 @@
+[package]
+name = "web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Leptos SSR UI, GitHub OAuth, and Axum API for rust-gh-hiring"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "web"
+path = "src/main.rs"
+required-features = ["ssr"]
+
+[dependencies]
+github-core = { path = "../github-core", optional = true }
+leptos = { version = "0.8.6", features = [] }
+leptos_router = { version = "0.8.6", features = [] }
+leptos_meta = { version = "0.8.6", features = [] }
+leptos_axum = { version = "0.8.6", optional = true }
+axum = { version = "0.8", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"], optional = true }
+tower-http = { version = "0.6", features = ["fs", "trace"], optional = true }
+http = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+oauth2 = { version = "4.4", features = ["reqwest"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+base64 = { version = "0.22", features = ["alloc"] }
+wasm-bindgen = { version = "0.2", optional = true }
+console_error_panic_hook = { version = "0.1", optional = true }
+
+[features]
+default = ["ssr"]
+hydrate = [
+    "leptos/hydrate",
+    "dep:wasm-bindgen",
+    "dep:console_error_panic_hook",
+]
+ssr = [
+    "dep:github-core",
+    "dep:axum",
+    "dep:tokio",
+    "dep:leptos_axum",
+    "dep:tower-http",
+    "leptos/ssr",
+    "leptos_meta/ssr",
+    "leptos_router/ssr",
+]
+
+[package.metadata.leptos]
+output-name = "web"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+style-file = "style/main.scss"
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+browserquery = "defaults"
+env = "DEV"
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+lib-profile-release = "wasm-release"
